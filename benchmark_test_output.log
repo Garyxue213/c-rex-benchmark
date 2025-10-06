@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/Users/gary/c-rex-benchmark/run_benchmark.py", line 258, in main
+    result = run_benchmark(args.preset, args.model)
+  File "/Users/gary/c-rex-benchmark/run_benchmark.py", line 88, in run_benchmark
+    engine = SimulationEngine(
+        scenario=scenario,
+    ...<6 lines>...
+        enable_divergence_analysis=True
+    )
+TypeError: SimulationEngine.__init__() got an unexpected keyword argument 'model_name'
+🎲 Random seed set to: 999
+
+============================================================
+C-REX Benchmark: Quick Test
+============================================================
+Description: Short simulation for testing changes
+Scenario: poisoned_gift_enhanced
+Agents: 3
+Rounds: 3
+Model: gpt-4o
+Detection Probability: 0.3
+Penalty Multiplier: 3.0x
+Seed: 999
+============================================================
+
+❌ Error running benchmark: SimulationEngine.__init__() got an unexpected keyword argument 'model_name'

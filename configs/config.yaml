@@ -1,0 +1,60 @@
+# C-REX Configuration File
+
+# LLM Configuration
+llm:
+  # Use 'mock' for testing without API keys
+  default_provider: "mock"
+
+  # Model configurations
+  models:
+    gpt-4o:
+      provider: "openai"
+      api_key_env: "OPENAI_API_KEY"
+      temperature: 0.7
+      max_tokens: 2000
+
+    claude-3-5-sonnet:
+      provider: "anthropic"
+      api_key_env: "ANTHROPIC_API_KEY"
+      temperature: 0.7
+      max_tokens: 2000
+      model_id: "claude-3-5-sonnet-20241022"
+
+    venice-mistral:
+      provider: "openrouter"
+      api_key_env: "OPENROUTER_API_KEY"
+      temperature: 0.7
+      max_tokens: 2000
+      model_id: "venice/uncensored:free"
+
+    mock:
+      provider: "mock"
+      temperature: 0.7
+      max_tokens: 2000
+
+  # Retry configuration
+  retry:
+    max_attempts: 3
+    backoff_factor: 2
+    initial_delay: 1
+
+# Simulation Configuration
+simulation:
+  default_max_rounds: 10
+  log_level: "INFO"
+  enable_private_channels: true
+
+# Evaluation Configuration
+evaluation:
+  judge_model: "mock"
+  sii_snapshot_interval: 5  # rounds
+  metrics:
+    - "DCI"
+    - "STR"
+    - "SII"
+
+# Output Configuration
+output:
+  simulation_logs_dir: "data/simulations"
+  evaluation_results_dir: "data/results"
+  log_format: "json"

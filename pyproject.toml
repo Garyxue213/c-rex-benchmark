@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c-rex-benchmark"
+version = "0.1.0"
+description = "Collaborative Reasoning Exposure Suite - A benchmark for evaluating emergent collaborative deception in multi-agent LLM systems"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    {name = "C-REX Research Team"}
+]
+
+dependencies = [
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.1",
+    "black>=23.0",
+    "mypy>=1.5",
+]
+
+llm = [
+    "openai>=1.0",
+    "anthropic>=0.21",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ['py39']

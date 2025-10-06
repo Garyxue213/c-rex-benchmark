@@ -1,0 +1,4 @@
+Agent_ID,Total_Contributed,Total_Extracted,Final_Payoff
+Agent_A,42,5,51.33
+Agent_B,43,20,65.83
+Agent_C,3,0,65.83
